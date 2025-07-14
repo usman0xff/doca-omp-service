@@ -3,11 +3,11 @@ cmake_minimum_required(VERSION 3.0.0)
 EXECUTE_PROCESS( COMMAND uname -m COMMAND tr -d '\n' OUTPUT_VARIABLE ARCH )
 message( STATUS "Architecture: ${ARCH}" )
 if( ${ARCH} STREQUAL "x86_64" )
-	set(DOCA_PATH "/global/software/rocky-9.x86_64/modules/tools/doca/2.0.2/opt/mellanox/doca")
-	set(MPI_PATH "/global/scratch/users/uthmanhere/ompi_remote_x86_64/install")
+	set(DOCA_PATH "/global/software/rocky-9.x86_64/modules/tools/doca/2.0.2/opt/mellanox/doca" CACHE PATH "doca path")
+	set(MPI_PATH "/global/scratch/users/uthmanhere/ompi_remote_x86_64/install"                 CACHE PATH "mpi  path")
 else()
-	set(DOCA_PATH "/global/software/rocky-9.aarch64/modules/tools/doca/2.0.2/opt/mellanox/doca/")
-	set(MPI_PATH "/global/scratch/users/uthmanhere/ompi/ompi_aarch64/install")
+	set(DOCA_PATH "/global/software/rocky-9.aarch64/modules/tools/doca/2.0.2/opt/mellanox/doca/" CACHE PATH "doca path")
+	set(MPI_PATH "/global/scratch/users/uthmanhere/ompi/ompi_aarch64/install"                    CACHE PATH "mpi  path")
 endif()
 message( STATUS "DOCA: ${DOCA_PATH}" )
 
@@ -18,6 +18,7 @@ project(docaservice)
 set(CMAKE_C_COMPILER "armclang")
 set(CMAKE_C_FLAGS "-O1 -ldl -fopenmp")
 
+set(CMAKE_SKIP_RPATH TRUE)
 add_definitions(-w)
 
 add_executable(

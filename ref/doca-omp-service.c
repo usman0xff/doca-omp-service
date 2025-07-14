@@ -1,4 +1,3 @@
-#include <mpi.h>
 #include <time.h>
 #include <fcntl.h>
 #include <dlfcn.h>
@@ -17,7 +16,7 @@
 #include <doca_log.h>
 #include <doca_comm_channel.h>
 
-#define SERVER_NAME "omp_test"
+#define SERVER_NAME "omp_test0"
 
 #define _DEM_ "---"
 
@@ -825,9 +824,6 @@ int main(int argc, char *argv[])
 	int ret;
 	doca_log_global_level_set(DOCA_LOG_LEVEL_CRIT);
 
-	puts("init...");
-	MPI_Init(NULL, NULL);
-	puts("init done!");
 	while (1) {
 		ret = init_server();
 		if (ret == DOCA_SUCCESS) {
@@ -835,7 +831,6 @@ int main(int argc, char *argv[])
 		}
 		deinit_server();
 	}
-	MPI_Finalize();
 	return 0;
 }
 
